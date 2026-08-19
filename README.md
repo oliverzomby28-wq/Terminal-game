@@ -1,1 +1,1 @@
-js a proyecto
+js a proyect
