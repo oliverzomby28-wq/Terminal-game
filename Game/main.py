@@ -1,7 +1,8 @@
+import inventario
+
 nombre = input("Ingresa el nombre de tu personaje: ")
 
-print()
-print("Escoge tu estilo:")
+print("\nEscoge tu personalidad:")
 print("1. Valiente")
 print("2. Sigiloso")
 print("3. Inteligente")
@@ -30,21 +31,19 @@ else:
     habilidad_juego = "Sin habilidad."
 
 
-print()
-print("Escoge tu rol:")
+print("\nEscoge tu rol:")
 print("1. Médico")
 print("2. Militar")
 print("3. Bombero")
 print("4. Mecánico")
 
-print()
-print("Beneficios:")
+print("\nBeneficios:")
 print("Médico: Las medicinas curan un 50% más.")
 print("Militar: Hace un 20% más de daño con armas de fuego.")
 print("Bombero: Tiene más vida inicial y resiste mejor.")
 print("Mecánico: Repara armas y consigue más munición.")
 
-opcion_rol = input("Elige uno: ")
+opcion_rol = input("\nElige uno: ")
 
 if opcion_rol == "1":
     rol = "Médico"
@@ -67,14 +66,14 @@ else:
     habilidad_rol = "Sin habilidad."
 
 
-print()
-print("Escoge tu origen:")
+
+print("\nEscoge tu origen:")
 print("1. México")
 print("2. Canadá")
 print("3. España")
 print("4. Rusia")
 
-opcion_origen = input("Opción tu origen: ")
+opcion_origen = input("Elige uno: ")
 
 if opcion_origen == "1":
     origen = "México"
@@ -92,52 +91,65 @@ else:
     origen = "Desconocido"
 
 
-print()
-print("Escoge tu inventario:")
-
-inventario = [
-    {"name": "Pistola", "bullets": 20, "damage": 15, "price": 100, "sale": 40},
-    {"name": "Botiquín", "hp_recovery": 10, "price": 50, "sale": 20},
-    {"name": "Munición para armas pequeñas", "amount": 30, "price": 30, "sale": 15},
-    {"name": "Vendas", "amount": 5, "price": 20, "sale": 10},
-    {"name": "Rifle", "bullets": 10, "damage": 25, "price": 200, "sale": 80},
-    {"name": "Cuchillo cuerpo a cuerpo", "damage": 10, "price": 50, "sale": 20},
-    {"name": "Pala", "damage": 8, "price": 30, "sale": 10},
-    {"name": "Escopeta", "bullets": 5, "damage": 35, "price": 300, "sale": 120},
-    {"name": "Munición para armas pesadas", "amount": 15, "price": 50, "sale": 25},
+items = [
+    inventario.Pistol(),
+    inventario.kit(),
+    inventario.light_ammo(),
+    inventario.bandage(),
+    inventario.rifle(),
+    inventario.knife(),
+    inventario.shovel(),
+    inventario.shotgun(),
+    inventario.heavy_ammo()
 ]
 
 
-coins = 100
+inventario_jugador = []
 
-print()
-print("Monedas:", coins)
-
-
-print()
-print("Escoge 3 elementos para tu inventario:")
-print()
-
-inventario_seleccionado = []
+print("Solo puedes escoger 3 objetos.\n")
 
 
-for i, objeto in enumerate(inventario):
-    print(f"{i + 1}. {objeto['name']}")
+
+while len(inventario_jugador) < 3:
+
+    print("\nObjetos disponibles:")
+
+    for i, item in enumerate(items):
+        print(f"{i + 1}. {item.name}")
+
+    opcion = input("\nElige un objeto: ")
+
+    if not opcion.isdigit():
+        print("Tienes que escribir un número.")
+        continue
+
+    opcion = int(opcion)
+
+    if opcion < 1 or opcion > len(items):
+        print("Esa opción no existe.")
+        continue
+
+    objeto = items[opcion - 1]
+
+    if objeto in inventario_jugador:
+        print("Ya tienes ese objeto. Escoge otro.")
+        continue
+
+    inventario_jugador.append(objeto)
+
+    print(f"{objeto.name} añadido al inventario.")
+
+    print(f"Objetos seleccionados: {len(inventario_jugador)}/3")
 
 
-while len(inventario_seleccionado) < 3:
-    opcion_inventario = input("Elige un objeto (1-9): ")
+print("Tu nombre es :", nombre)
+print("Tu personalidad es :", juego)
+print("Tu habilidad es :", habilidad_juego)
+print("Tu rol es :", rol)
+print("Habilidad del rol:", habilidad_rol)
+print("Tu origen es :", origen)
 
-    if opcion_inventario.isdigit() and 1 <= int(opcion_inventario) <= len(inventario):
-        objeto_seleccionado = inventario[int(opcion_inventario) - 1]
 
-        if objeto_seleccionado not in inventario_seleccionado:
-            inventario_seleccionado.append(objeto_seleccionado)
-
-            print(f"{objeto_seleccionado['name']} agregado a tu inventario.")
-
-        else:
-            print("Ya has seleccionado este objeto. Elige otro.")
-
-    else:
-        print("Opción inválida. Por favor, elige un número del 1 al 9.")
+for Item in inventario_jugador:
+    Item.mostrar()
+  
