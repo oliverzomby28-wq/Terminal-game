@@ -29,7 +29,6 @@ def light_ammo():  return Item("Munición", 30, 10, bullets=10)
 def heavy_ammo():  return Item("Munición pesada", 50, 20, bullets=5)
 
 
-
 CATALOGO = {
     "pistola": Pistol,
     "rifle": rifle,
@@ -44,7 +43,6 @@ CATALOGO = {
 
 
 class Inventario:
-    """La mochila del jugador."""
 
     def __init__(self):
         self.objetos = []
@@ -53,7 +51,6 @@ class Inventario:
         self.objetos.append(objeto)
 
     def buscar(self, nombre):
-        """Busca sin distinguir mayúsculas. Devuelve el objeto o None."""
         clave = nombre.strip().lower()
         for objeto in self.objetos:
             if objeto.name.lower() == clave:
@@ -61,14 +58,12 @@ class Inventario:
         return None
 
     def quitar(self, nombre):
-        """Saca el objeto del inventario y lo devuelve, o None si no estaba."""
         objeto = self.buscar(nombre)
         if objeto is not None:
             self.objetos.remove(objeto)
         return objeto
 
     def valor_total(self):
-        """Cuánto darían por todo lo que llevas encima."""
         return sum(objeto.sale for objeto in self.objetos)
 
     def mostrar(self):

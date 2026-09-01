@@ -20,7 +20,7 @@ class TestGame:
         assert found_item.name == "Pistola"
 
     def test_main_function_runs(self):
-        
+       
         try:
             main()
         except Exception as e:

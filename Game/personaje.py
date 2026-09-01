@@ -1,4 +1,5 @@
 
+
 from economia import Dinero
 from inventory import Inventario
 
@@ -77,11 +78,7 @@ ROLES = [Medico, Soldado, Bombero, Mecanico]
 
 
 class Personaje:
-    """El personaje es el dueño de su dinero y de su inventario.
 
-    Así la tienda solo trabaja con personaje.dinero y personaje.inventario,
-    y no hace falta pasar variables sueltas por todo el juego.
-    """
 
     def __init__(self, nombre, personalidad, rol):
         self.nombre = nombre

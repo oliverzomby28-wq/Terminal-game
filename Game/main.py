@@ -1,12 +1,10 @@
 
-
 import personaje as modulo_personaje
 from economia import Tienda
 from inventory import CATALOGO
 
 
 def pedir_cantidad(mensaje):
-    """Pide un número al jugador hasta que escriba uno válido."""
     while True:
         respuesta = input(mensaje).strip()
         if respuesta.isdigit() and int(respuesta) > 0:

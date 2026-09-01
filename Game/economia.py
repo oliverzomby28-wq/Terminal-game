@@ -33,11 +33,7 @@ class Dinero:
 
 
 class Tienda:
-    """Conecta el dinero con el inventario: comprar resta, vender suma.
-
-    Recibe el catálogo (nombre -> función que crea el objeto) para no
-    depender de una lista fija escrita aquí dentro.
-    """
+    
 
     def __init__(self, catalogo):
         self.catalogo = catalogo
