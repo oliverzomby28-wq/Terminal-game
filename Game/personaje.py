@@ -1,4 +1,3 @@
-"""El personaje del jugador: su personalidad, su rol y lo que lleva encima."""
 
 from economia import Dinero
 from inventory import Inventario

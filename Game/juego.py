@@ -20,8 +20,7 @@ class TestGame:
         assert found_item.name == "Pistola"
 
     def test_main_function_runs(self):
-        # This test checks if the main function can be called without errors.
-        # Note: This will not test user input or output.
+        
         try:
             main()
         except Exception as e:

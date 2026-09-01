@@ -1,4 +1,4 @@
-"""Punto de entrada. Ejecuta:  python3 Game/main.py"""
+
 
 import personaje as modulo_personaje
 from economia import Tienda

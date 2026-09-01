@@ -1,4 +1,4 @@
-"""Objetos del juego, el catálogo de la tienda y la mochila del jugador."""
+
 
 
 class Item:
@@ -29,8 +29,7 @@ def light_ammo():  return Item("Munición", 30, 10, bullets=10)
 def heavy_ammo():  return Item("Munición pesada", 50, 20, bullets=5)
 
 
-# El catálogo guarda las funciones, no los objetos: así cada compra crea
-# un objeto nuevo y dos jugadores nunca comparten la misma pistola.
+
 CATALOGO = {
     "pistola": Pistol,
     "rifle": rifle,

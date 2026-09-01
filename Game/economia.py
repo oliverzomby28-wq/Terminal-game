@@ -1,9 +1,8 @@
-"""Dinero del jugador y la tienda donde se compra y se vende."""
+
 
 
 class Dinero:
-    """Guarda cuánto dinero tiene el jugador y controla que nunca baje de 0."""
-
+   
     def __init__(self, cantidad=0):
         if cantidad < 0:
             raise ValueError("No puedes empezar con dinero negativo.")
